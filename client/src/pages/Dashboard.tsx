@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Calendar, Share, Upload, Play, ArrowRight, Menu } from 'lucide-react';
+import { Calendar, Share, Upload, Play, ArrowRight, Menu, CheckCircle, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -25,6 +25,7 @@ export default function Dashboard() {
   const [lifeGraph, setLifeGraph] = useState<LifeGraphEra[]>([]);
   const [people, setPeople] = useState<Person[]>([]);
   const [loading, setLoading] = useState(true);
+  const [selectedAction, setSelectedAction] = useState(1);
 
   useEffect(() => {
     const loadData = async () => {
@@ -55,6 +56,101 @@ export default function Dashboard() {
   const handleComingSoon = (feature: string) => {
     alert(`Coming soon: ${feature}`);
   };
+
+  // Define the actions for the "What to do next" section
+  const actions = [
+    {
+      id: 1,
+      title: 'Start "Your Life Story" interview',
+      completed: false,
+      rightPanel: {
+        title: 'Interview: Your life story',
+        description: 'A chapter-by-chapter journey through your life, from childhood to today.',
+        image: '📚',
+        buttonText: 'Schedule',
+        duration: '1 hr',
+        prepItems: [
+          'Jot down 3–5 life events you often tell stories about',
+          'Look through old photo albums or keepsakes',
+          'Ask loved ones what moments they remember most about you',
+          'Think about "firsts" — first job, first home, first big decision',
+          'Remember challenges you overcame and what they taught you'
+        ]
+      }
+    },
+    {
+      id: 2,
+      title: 'Complete all introductory interviews',
+      completed: true,
+      rightPanel: {
+        title: 'Introductory Interviews',
+        description: 'Complete your profile with basic information interviews.',
+        image: '✅',
+        buttonText: 'Continue',
+        duration: '30 min each',
+        prepItems: [
+          'Basic personal information',
+          'Family background',
+          'Career highlights',
+          'Personal interests'
+        ]
+      }
+    },
+    {
+      id: 3,
+      title: 'Share a Memory',
+      completed: false,
+      rightPanel: {
+        title: 'Share a Memory',
+        description: 'Share a special moment or story with your family.',
+        image: '📝',
+        buttonText: 'Start Sharing',
+        duration: '15 min',
+        prepItems: [
+          'Think of a meaningful moment',
+          'Consider who was involved',
+          'Remember the details and emotions',
+          'Choose photos if available'
+        ]
+      }
+    },
+    {
+      id: 4,
+      title: 'Upload a Memory',
+      completed: false,
+      rightPanel: {
+        title: 'Upload a Memory',
+        description: 'Upload photos, videos, or documents to preserve memories.',
+        image: '📁',
+        buttonText: 'Upload Files',
+        duration: '10 min',
+        prepItems: [
+          'Gather photos or videos',
+          'Scan important documents',
+          'Organize by date or event',
+          'Add descriptions'
+        ]
+      }
+    },
+    {
+      id: 5,
+      title: 'Book Additional Interview',
+      completed: false,
+      rightPanel: {
+        title: 'Book Additional Interview',
+        description: 'Schedule follow-up interviews for deeper storytelling.',
+        image: '📅',
+        buttonText: 'Book Now',
+        duration: '1 hr',
+        prepItems: [
+          'Review previous interviews',
+          'Think of untold stories',
+          'Prepare questions',
+          'Schedule convenient time'
+        ]
+      }
+    }
+  ];
 
   const getCategoryColor = (category: string) => {
     const colors = {
@@ -112,15 +208,17 @@ export default function Dashboard() {
       
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Personalized Greeting */}
-        <section className="mb-8" aria-labelledby="greeting-heading">
+        <section className="mb-12 text-center" aria-labelledby="greeting-heading">
           <h1 
             id="greeting-heading" 
-            className="text-3xl md:text-4xl font-bold text-neutral-800 mb-2 high-contrast"
+            className="text-4xl md:text-5xl font-bold text-neutral-800 mb-2 high-contrast"
             data-testid="text-greeting"
           >
-            Welcome back, {user?.name}
+            Hi {user?.name}, welcome
           </h1>
-          <p className="text-xl text-neutral-600">{user?.subtitle}</p>
+          <p className="text-4xl md:text-5xl font-bold text-neutral-800 high-contrast">
+            to your <span className="italic">memora</span>
+          </p>
         </section>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -128,79 +226,96 @@ export default function Dashboard() {
           <div className="lg:col-span-2 space-y-8">
             
             {/* What to Do Next */}
-            <section aria-labelledby="todo-heading">
-              <h2 
-                id="todo-heading" 
-                className="text-2xl font-semibold text-neutral-800 mb-6 high-contrast"
-                data-testid="heading-what-to-do"
-              >
-                What to do next
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                
-                <Button
-                  variant="outline"
-                  className="bg-white rounded-xl border border-neutral-200 p-6 h-auto text-left hover:border-primary hover:shadow-md transition-all duration-200 focus-visible tap-target"
-                  onClick={() => handleComingSoon('Interview scheduling')}
-                  data-testid="button-schedule-interview"
-                >
-                  <div className="min-h-[120px] flex flex-col justify-center w-full">
-                    <div className="flex items-center mb-3">
-                      <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center mr-3">
-                        <Calendar className="w-5 h-5 text-primary" />
-                      </div>
-                      <h3 className="text-xl font-semibold text-neutral-800">Schedule Interview</h3>
-                    </div>
-                    <p className="text-neutral-600">Book your next interview session to capture more memories</p>
-                  </div>
-                </Button>
-
-                <Button
-                  variant="outline"
-                  className="bg-white rounded-xl border border-neutral-200 p-6 h-auto text-left hover:border-secondary hover:shadow-md transition-all duration-200 focus-visible tap-target"
-                  onClick={() => handleComingSoon('Memory sharing')}
-                  data-testid="button-share-memory"
-                >
-                  <div className="min-h-[120px] flex flex-col justify-center w-full">
-                    <div className="flex items-center mb-3">
-                      <div className="w-10 h-10 bg-secondary/10 rounded-lg flex items-center justify-center mr-3">
-                        <Share className="w-5 h-5 text-secondary" />
-                      </div>
-                      <h3 className="text-xl font-semibold text-neutral-800">Share a Memory</h3>
-                    </div>
-                    <p className="text-neutral-600">Share a special moment with family and friends</p>
-                  </div>
-                </Button>
-
-                <TooltipProvider>
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button
-                        variant="outline"
-                        disabled
-                        className="bg-white rounded-xl border border-neutral-200 p-6 h-auto text-left opacity-60 cursor-not-allowed tap-target relative"
-                        data-testid="button-upload-disabled"
+            <section aria-labelledby="todo-heading" className="mb-8">
+              <Card className="bg-white rounded-2xl border border-neutral-200 overflow-hidden">
+                <CardContent className="p-0">
+                  <div className="grid grid-cols-1 md:grid-cols-2 min-h-[400px]">
+                    {/* Left Side - Actions List */}
+                    <div className="p-6 border-r border-neutral-200">
+                      <h2 
+                        id="todo-heading" 
+                        className="text-lg font-medium text-neutral-600 mb-1"
+                        data-testid="heading-who-is-john"
                       >
-                        <div className="min-h-[120px] flex flex-col justify-center w-full">
-                          <div className="flex items-center mb-3">
-                            <div className="w-10 h-10 bg-neutral-100 rounded-lg flex items-center justify-center mr-3">
-                              <Upload className="w-5 h-5 text-neutral-400" />
+                        Who is {user?.name}?
+                      </h2>
+                      <div className="space-y-2">
+                        {actions.map((action) => (
+                          <button
+                            key={action.id}
+                            onClick={() => setSelectedAction(action.id)}
+                            className={`w-full text-left p-4 rounded-xl transition-all duration-200 flex items-center justify-between focus-visible tap-target ${
+                              selectedAction === action.id 
+                                ? 'bg-neutral-100 border border-neutral-200' 
+                                : 'hover:bg-neutral-50'
+                            }`}
+                            data-testid={`button-action-${action.id}`}
+                          >
+                            <span className="text-neutral-800 font-medium">{action.title}</span>
+                            {action.completed && (
+                              <CheckCircle className="w-5 h-5 text-green-600" />
+                            )}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Right Side - Selected Action Details */}
+                    <div className="p-6 bg-neutral-50">
+                      {(() => {
+                        const currentAction = actions.find(a => a.id === selectedAction);
+                        if (!currentAction) return null;
+                        
+                        return (
+                          <div className="h-full flex flex-col">
+                            {/* Icon/Image */}
+                            <div className="w-20 h-20 bg-neutral-200 rounded-xl flex items-center justify-center mb-6">
+                              <div className="text-3xl">{currentAction.rightPanel.image}</div>
                             </div>
-                            <h3 className="text-xl font-semibold text-neutral-400">Upload Photo/Document</h3>
+
+                            {/* Title and Description */}
+                            <h3 
+                              className="text-2xl font-bold text-neutral-800 mb-2 high-contrast"
+                              data-testid="text-action-title"
+                            >
+                              {currentAction.rightPanel.title}
+                            </h3>
+                            <p className="text-neutral-600 mb-6 text-lg">{currentAction.rightPanel.description}</p>
+
+                            {/* How to prep section */}
+                            <div className="mb-6 flex-grow">
+                              <h4 className="font-semibold text-neutral-800 mb-3">How to prep (optional)</h4>
+                              <ul className="space-y-2">
+                                {currentAction.rightPanel.prepItems.map((item, index) => (
+                                  <li key={index} className="flex items-start">
+                                    <span className="text-neutral-400 mr-2">•</span>
+                                    <span className="text-neutral-700">{item}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+
+                            {/* CTA Button and Duration */}
+                            <div className="space-y-3">
+                              <Button 
+                                className="w-full bg-neutral-800 hover:bg-neutral-900 text-white rounded-lg py-3 text-lg font-medium focus-visible tap-target"
+                                onClick={() => handleComingSoon(currentAction.rightPanel.buttonText)}
+                                data-testid="button-action-cta"
+                              >
+                                📅 {currentAction.rightPanel.buttonText}
+                              </Button>
+                              <div className="flex items-center justify-center text-neutral-600">
+                                <Clock className="w-4 h-4 mr-2" />
+                                <span>Duration: {currentAction.rightPanel.duration}</span>
+                              </div>
+                            </div>
                           </div>
-                          <p className="text-neutral-400">Add photos and documents to your memory collection</p>
-                          <div className="absolute top-2 right-2 bg-amber-100 text-amber-800 text-sm px-2 py-1 rounded-md">
-                            Coming soon
-                          </div>
-                        </div>
-                      </Button>
-                    </TooltipTrigger>
-                    <TooltipContent>
-                      <p>This feature is coming soon</p>
-                    </TooltipContent>
-                  </Tooltip>
-                </TooltipProvider>
-              </div>
+                        );
+                      })()}
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
             </section>
 
             {/* Your Interviews */}
