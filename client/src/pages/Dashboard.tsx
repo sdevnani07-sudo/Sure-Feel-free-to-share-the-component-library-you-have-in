@@ -346,7 +346,7 @@ export default function Dashboard() {
                   {clips.map((clip, index) => (
                     <Card 
                       key={clip.id}
-                      className="bg-white rounded-xl border border-neutral-200 overflow-hidden hover:border-primary hover:shadow-md transition-all duration-200 cursor-pointer focus-visible tap-target flex-shrink-0 w-64"
+                      className="bg-white rounded-xl border border-neutral-200 overflow-hidden hover:border-primary hover:shadow-md transition-all duration-200 cursor-pointer focus-visible tap-target flex-shrink-0 w-64 p-0"
                       onClick={() => handleComingSoon('Memory viewer')}
                       tabIndex={0}
                       role="button"
@@ -358,32 +358,31 @@ export default function Dashboard() {
                       }}
                       data-testid={`card-memory-${index}`}
                     >
-                      <div className="relative">
+                      <div className="relative h-48 rounded-xl overflow-hidden">
                         <img 
                           src={clip.thumbnail}
                           alt="Memory thumbnail" 
-                          className="w-full h-40 object-cover"
+                          className="w-full h-full object-cover"
                           data-testid={`img-memory-thumbnail-${index}`}
                         />
-                        <div className="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded">
+                        {/* Gradient overlay for text readability */}
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+                        
+                        {/* Duration badge */}
+                        <div className="absolute top-3 right-3 bg-black/70 text-white text-xs px-2 py-1 rounded">
                           {clip.duration}
                         </div>
+                        
+                        {/* Title overlay */}
+                        <div className="absolute bottom-0 left-0 right-0 p-4">
+                          <h3 
+                            className="text-white font-semibold text-lg leading-tight"
+                            data-testid={`text-memory-title-${index}`}
+                          >
+                            {clip.title}
+                          </h3>
+                        </div>
                       </div>
-                      <CardContent className="p-4">
-                        <h3 
-                          className="text-lg font-semibold text-neutral-800 mb-2 high-contrast line-clamp-2"
-                          data-testid={`text-memory-title-${index}`}
-                        >
-                          {clip.title}
-                        </h3>
-                        <Badge 
-                          variant="secondary" 
-                          className={`${getCategoryColor(clip.category)} text-xs`}
-                          data-testid={`badge-memory-category-${index}`}
-                        >
-                          {clip.category}
-                        </Badge>
-                      </CardContent>
                     </Card>
                   ))}
                 </div>
