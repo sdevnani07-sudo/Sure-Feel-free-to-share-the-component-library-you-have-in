@@ -1,0 +1,18 @@
+[
+  {
+    "id": "interview-1",
+    "title": "Your Life Story",
+    "date": "March 15, 2024",
+    "duration": "45 minutes",
+    "status": "Completed",
+    "thumbnail": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=120&h=80"
+  },
+  {
+    "id": "interview-2",
+    "title": "Messages to Family",
+    "date": "March 22, 2024",
+    "duration": "32 minutes",
+    "status": "Completed",
+    "thumbnail": "https://images.unsplash.com/photo-1551836022-deb4988cc6c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=120&h=80"
+  }
+]

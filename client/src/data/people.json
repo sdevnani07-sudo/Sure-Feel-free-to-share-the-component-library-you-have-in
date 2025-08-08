@@ -1,0 +1,32 @@
+[
+  {
+    "id": "person-1",
+    "name": "John (husband)",
+    "color": "primary"
+  },
+  {
+    "id": "person-2",
+    "name": "Alice (daughter)",
+    "color": "secondary"
+  },
+  {
+    "id": "person-3",
+    "name": "Michael (son)",
+    "color": "accent"
+  },
+  {
+    "id": "person-4",
+    "name": "Sarah (sister)",
+    "color": "neutral"
+  },
+  {
+    "id": "person-5",
+    "name": "Robert (friend)",
+    "color": "neutral"
+  },
+  {
+    "id": "person-6",
+    "name": "Emma (granddaughter)",
+    "color": "neutral"
+  }
+]

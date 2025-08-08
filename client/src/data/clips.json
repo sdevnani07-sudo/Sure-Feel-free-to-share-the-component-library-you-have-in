@@ -1,0 +1,30 @@
+[
+  {
+    "id": "clip-1",
+    "title": "Sunday Family Dinners",
+    "duration": "25 seconds",
+    "category": "Family",
+    "thumbnail": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200"
+  },
+  {
+    "id": "clip-2",
+    "title": "Playing in the Old Neighborhood",
+    "duration": "18 seconds",
+    "category": "Childhood",
+    "thumbnail": "https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200"
+  },
+  {
+    "id": "clip-3",
+    "title": "Our Wedding Day",
+    "duration": "30 seconds",
+    "category": "Love",
+    "thumbnail": "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200"
+  },
+  {
+    "id": "clip-4",
+    "title": "My First Job",
+    "duration": "22 seconds",
+    "category": "Career",
+    "thumbnail": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=200"
+  }
+]
