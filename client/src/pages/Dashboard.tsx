@@ -232,13 +232,6 @@ export default function Dashboard() {
                   <div className="grid grid-cols-1 md:grid-cols-2 min-h-[400px]">
                     {/* Left Side - Actions List */}
                     <div className="p-6 border-r border-neutral-200">
-                      <h2 
-                        id="todo-heading" 
-                        className="text-lg font-medium text-neutral-600 mb-1"
-                        data-testid="heading-who-is-john"
-                      >
-                        Who is {user?.name}?
-                      </h2>
                       <div className="space-y-2">
                         {actions.map((action) => (
                           <button
@@ -267,46 +260,52 @@ export default function Dashboard() {
                         if (!currentAction) return null;
                         
                         return (
-                          <div className="h-full flex flex-col">
-                            {/* Icon/Image */}
-                            <div className="w-20 h-20 bg-neutral-200 rounded-xl flex items-center justify-center mb-6">
-                              <div className="text-3xl">{currentAction.rightPanel.image}</div>
-                            </div>
+                          <div className="h-full flex">
+                            {/* Left Column - Image and CTA Button */}
+                            <div className="flex flex-col items-center mr-6">
+                              {/* Placeholder Image */}
+                              <div className="w-28 h-28 bg-neutral-300 rounded-xl flex items-center justify-center mb-4">
+                                <div className="w-16 h-16 bg-neutral-400 rounded-lg"></div>
+                              </div>
 
-                            {/* Title and Description */}
-                            <h3 
-                              className="text-2xl font-bold text-neutral-800 mb-2 high-contrast"
-                              data-testid="text-action-title"
-                            >
-                              {currentAction.rightPanel.title}
-                            </h3>
-                            <p className="text-neutral-600 mb-6 text-lg">{currentAction.rightPanel.description}</p>
-
-                            {/* How to prep section */}
-                            <div className="mb-6 flex-grow">
-                              <h4 className="font-semibold text-neutral-800 mb-3">How to prep (optional)</h4>
-                              <ul className="space-y-2">
-                                {currentAction.rightPanel.prepItems.map((item, index) => (
-                                  <li key={index} className="flex items-start">
-                                    <span className="text-neutral-400 mr-2">•</span>
-                                    <span className="text-neutral-700">{item}</span>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-
-                            {/* CTA Button and Duration */}
-                            <div className="space-y-3">
+                              {/* CTA Button */}
                               <Button 
-                                className="w-full bg-neutral-800 hover:bg-neutral-900 text-white rounded-lg py-3 text-lg font-medium focus-visible tap-target"
+                                className="bg-neutral-800 hover:bg-neutral-900 text-white rounded-lg px-6 py-3 font-medium focus-visible tap-target flex items-center gap-2"
                                 onClick={() => handleComingSoon(currentAction.rightPanel.buttonText)}
                                 data-testid="button-action-cta"
                               >
                                 📅 {currentAction.rightPanel.buttonText}
                               </Button>
-                              <div className="flex items-center justify-center text-neutral-600">
+
+                              {/* Duration */}
+                              <div className="flex items-center text-neutral-600 mt-3">
                                 <Clock className="w-4 h-4 mr-2" />
-                                <span>Duration: {currentAction.rightPanel.duration}</span>
+                                <span className="text-sm">Duration: {currentAction.rightPanel.duration}</span>
+                              </div>
+                            </div>
+
+                            {/* Right Column - Content */}
+                            <div className="flex-1">
+                              {/* Title and Description */}
+                              <h3 
+                                className="text-2xl font-bold text-neutral-800 mb-2 high-contrast"
+                                data-testid="text-action-title"
+                              >
+                                {currentAction.rightPanel.title}
+                              </h3>
+                              <p className="text-neutral-600 mb-6">{currentAction.rightPanel.description}</p>
+
+                              {/* How to prep section */}
+                              <div>
+                                <h4 className="font-bold text-neutral-800 mb-3">How to prep (optional)</h4>
+                                <ul className="space-y-2">
+                                  {currentAction.rightPanel.prepItems.map((item, index) => (
+                                    <li key={index} className="flex items-start">
+                                      <span className="text-neutral-600 mr-2">•</span>
+                                      <span className="text-neutral-700">{item}</span>
+                                    </li>
+                                  ))}
+                                </ul>
                               </div>
                             </div>
                           </div>
