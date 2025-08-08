@@ -1,0 +1,198 @@
+Build the Memora MVP (one page at a time)
+You are building Memora, a web MVP per the PRD below. Follow these rules strictly:
+
+Page order (do not skip):
+
+Home Dashboard (My Memora)
+
+Interview Page
+
+Login Page
+
+Stories Page
+
+Only work on the current page until its acceptance criteria pass. Then wait for me to say “Next page.”
+
+Mobile-first, senior-friendly, accessible (WCAG AA), fast, and simple. No unnecessary features.
+
+Use React + TypeScript + Vite with Tailwind CSS. Add React Router.
+
+Use local mock data (JSON) first. Create a tiny Express server only if needed later.
+
+Keep a clean structure:
+
+bash
+Copy
+Edit
+/src
+  /components
+  /pages
+  /routes
+  /data (mock JSON)
+  /styles
+/public
+Make it easy to later swap mock data for real APIs (wrap fetches in a /src/lib/api.ts).
+
+Use aria labels, keyboard navigability, high-contrast text, large tap targets (≥44px), and readable sizes (base 16px+).
+
+PRD highlights to honor (condensed)
+Dashboard shows: personalized greeting, “What to do next” checklist, Interview cards, “For You” 15–30s clips, Life Graph snapshot, optional People/Connections preview.
+
+Interview Page: long video player, Transcript toggle, Highlights list (jump to timestamp), People mentioned list.
+
+Stories Page: short clip viewer, reactions (3 emoji), comments, share token link (mock link ok).
+
+Login Page: simple email/password + Forgot Password (mock).
+
+Accessibility, responsiveness, empty states, performance.
+
+PAGE 1 — Home Dashboard (My Memora)
+Build
+Create /pages/Dashboard.tsx and route it to /.
+
+Sections (desktop & mobile):
+
+Greeting (“Welcome back, {name}” + short subtitle).
+
+What to Do Next (cards/buttons):
+
+“Schedule/Book an Interview” (stub handler)
+
+“Share a Memory” (opens first recommended clip in Stories route later)
+
+“Upload a Photo/Document” (disabled with “Coming soon” tooltip)
+
+Your Interviews (cards: title, date, duration, status; click → /interview/:id later)
+
+Stories for You (list of 3–5 short clips with thumbnail/title/duration; click → /stories/:clipId later)
+
+Life Graph snapshot (simple horizontal timeline or stacked list of chapters; static mock OK)
+
+People in Your Stories (name pills; no nav yet)
+
+Mock Data
+Create /src/data/user.json, /src/data/interviews.json, /src/data/clips.json, /src/data/lifeGraph.json, /src/data/people.json with 1 user, 2 interviews (“Life Story”, “Messages to Family”), 5 clips, basic timeline.
+
+UX/Accessibility
+Large, high-contrast buttons.
+
+Keyboard focus states.
+
+Empty states: if no interviews/clips, show clear guidance.
+
+Acceptance Criteria (must pass before moving on)
+ Dashboard renders all sections with mock data.
+
+ Fully responsive (mobile to desktop).
+
+ Keyboard-navigable; interactive elements have aria-labels.
+
+ No runtime TypeScript errors; Lighthouse a11y ≥ 90 (dev best-effort).
+
+ No links navigate to unbuilt pages yet (use disabled or preventDefault with “Coming soon”).
+
+STOP after this and await “Next page.”
+
+PAGE 2 — Interview Page
+Only start when I say “Next page.”
+
+Build
+Route: /interview/:id → /pages/Interview.tsx
+
+Sections:
+
+Video Player (HTML5 <video>; use a placeholder MP4 in /public).
+
+Transcript Toggle (button shows/hides scrollable transcript; load on demand from transcripts/{id}.json).
+
+Highlights (list: title + start/end; clicking seeks video to start time).
+
+People Mentioned (list; optional relationship label).
+
+Data
+Add interviews/{id}.json (title, date, videoSrc, highlights: {title, startSec, endSec}, people: {name, relation?}, transcript file path).
+
+Acceptance Criteria
+ Long video plays; seek works from highlights.
+
+ Transcript toggles; lazy loads; accessible (aria-expanded; focus trap in panel if modal).
+
+ People list renders.
+
+ Mobile-first & accessible.
+
+ No dead links off this page yet.
+
+STOP after this and await “Next page.”
+
+PAGE 3 — Login Page
+Only start when I say “Next page.”
+
+Build
+Route: /login → /pages/Login.tsx with email, password, “Forgot password?”
+
+Behavior:
+
+On submit, mock-validate (email === demo@memora.test, password === password123) then store a fake session in localStorage and redirect to /.
+
+“Forgot password?” shows a modal that says “Check your email” (mock).
+
+Acceptance Criteria
+ Form accessible (labels, errors, keyboard).
+
+ Fake session flows work; redirect to Dashboard.
+
+ Handles wrong creds with inline error.
+
+ Works on mobile.
+
+STOP after this and await “Next page.”
+
+PAGE 4 — Stories Page
+Only start when I say “Next page.”
+
+Build
+Routes:
+
+/stories → feed/grid of clips
+
+/stories/:clipId → single viewer
+
+Viewer features:
+
+Play short clip (MP4 in /public/clips).
+
+Reactions: show 3 emoji (❤️ 😂 😢); clicking increments local count and stores in localStorage.
+
+Comments: simple text input → append to list; store in localStorage.
+
+Share: show a mock “secure link” (e.g., /share/CLIP_TOKEN) and copy to clipboard (no auth).
+
+Acceptance Criteria
+ Feed renders from mock data; viewer works.
+
+ Reactions persist per clip locally; UI reflects user’s selection.
+
+ Comments add and persist locally.
+
+ Copy-to-clipboard share shows toast confirmation.
+
+ Mobile-first & accessible.
+
+STOP after this.
+
+Global Dev Notes
+Add a minimal header with app name and nav stubs; highlight current page.
+
+Keep colors calm, legible; avoid tiny fonts.
+
+Don’t introduce a database or auth provider; mock only.
+
+Provide a README with: run instructions, structure, how to replace mocks with APIs.
+
+What to deliver for each page
+All components, routes, mock data, and a short README section describing how to test the page.
+
+Do not refactor prior pages except for shared components/styles.
+
+Begin with PAGE 1 (Dashboard). Build it now and then stop.
