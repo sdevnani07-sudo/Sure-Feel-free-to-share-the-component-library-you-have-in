@@ -358,7 +358,7 @@ export default function Dashboard() {
                       }}
                       data-testid={`card-memory-${index}`}
                     >
-                      <div className="relative h-48 rounded-xl overflow-hidden">
+                      <div className="relative h-80 rounded-xl overflow-hidden">
                         <img 
                           src={clip.thumbnail}
                           alt="Memory thumbnail" 
