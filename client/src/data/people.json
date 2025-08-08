@@ -1,32 +1,44 @@
 [
   {
     "id": "person-1",
-    "name": "John (husband)",
-    "color": "primary"
+    "name": "John",
+    "relationship": "husband",
+    "color": "primary",
+    "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face"
   },
   {
     "id": "person-2",
-    "name": "Alice (daughter)",
-    "color": "secondary"
+    "name": "Alice",
+    "relationship": "daughter",
+    "color": "secondary",
+    "avatar": "https://images.unsplash.com/photo-1494790108755-2616b612b786?w=150&h=150&fit=crop&crop=face"
   },
   {
     "id": "person-3",
-    "name": "Michael (son)",
-    "color": "accent"
+    "name": "Michael",
+    "relationship": "son",
+    "color": "accent",
+    "avatar": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&h=150&fit=crop&crop=face"
   },
   {
     "id": "person-4",
-    "name": "Sarah (sister)",
-    "color": "neutral"
+    "name": "Sarah",
+    "relationship": "sister",
+    "color": "neutral",
+    "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face"
   },
   {
     "id": "person-5",
-    "name": "Robert (friend)",
-    "color": "neutral"
+    "name": "Robert",
+    "relationship": "friend",
+    "color": "neutral",
+    "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face"
   },
   {
     "id": "person-6",
-    "name": "Emma (granddaughter)",
-    "color": "neutral"
+    "name": "Emma",
+    "relationship": "granddaughter",
+    "color": "neutral",
+    "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&h=150&fit=crop&crop=face"
   }
 ]

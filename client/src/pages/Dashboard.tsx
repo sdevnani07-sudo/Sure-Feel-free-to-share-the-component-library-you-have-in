@@ -354,7 +354,7 @@ export default function Dashboard() {
                 }}
                 data-testid={`card-memory-${index}`}
               >
-                <div className="relative h-36">
+                <div className="relative h-48">
                   <img 
                     src={clip.thumbnail} 
                     alt={clip.title}
@@ -456,16 +456,50 @@ export default function Dashboard() {
             </h2>
             <Card className="bg-white rounded-xl border border-neutral-200 p-6">
               <CardContent className="p-0">
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {people.map((person, index) => (
-                    <Badge 
+                {/* Grid of person cards */}
+                <div className="grid grid-cols-2 gap-4 mb-6">
+                  {people.slice(0, 6).map((person, index) => (
+                    <div 
                       key={person.id}
-                      variant="secondary" 
-                      className={`${getPersonColor(person.color)} px-3 py-2 rounded-full text-sm font-medium`}
-                      data-testid={`badge-person-${index}`}
+                      className="flex flex-col items-center p-4 bg-neutral-50 rounded-xl hover:bg-neutral-100 transition-colors cursor-pointer focus-visible tap-target"
+                      onClick={() => handleComingSoon(`${person.name} profile`)}
+                      tabIndex={0}
+                      role="button"
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          handleComingSoon(`${person.name} profile`);
+                        }
+                      }}
+                      data-testid={`card-person-${index}`}
                     >
-                      {person.name}
-                    </Badge>
+                      {/* Profile Image */}
+                      <div className="w-16 h-16 mb-3">
+                        <img 
+                          src={person.avatar}
+                          alt={`${person.name} profile`}
+                          className="w-full h-full rounded-full object-cover border-2 border-neutral-200"
+                          data-testid={`img-person-avatar-${index}`}
+                        />
+                      </div>
+                      
+                      {/* Name */}
+                      <h3 
+                        className="text-sm font-semibold text-neutral-800 text-center mb-2"
+                        data-testid={`text-person-name-${index}`}
+                      >
+                        {person.name}
+                      </h3>
+                      
+                      {/* Relationship Badge */}
+                      <Badge 
+                        variant="secondary"
+                        className={`${getPersonColor(person.color)} px-3 py-1 rounded-full text-xs font-medium capitalize`}
+                        data-testid={`badge-person-relationship-${index}`}
+                      >
+                        {person.relationship}
+                      </Badge>
+                    </div>
                   ))}
                 </div>
                 

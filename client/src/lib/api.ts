@@ -34,7 +34,9 @@ export interface LifeGraphEra {
 export interface Person {
   id: string;
   name: string;
+  relationship: string;
   color: string;
+  avatar: string;
 }
 
 // Mock data imports - replace with actual API calls later
