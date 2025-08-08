@@ -293,21 +293,42 @@ export default function Dashboard() {
               )}
             </section>
 
-            {/* Stories for You */}
-            <section aria-labelledby="stories-heading">
-              <div className="flex justify-between items-center mb-6">
+            {/* Memories */}
+            <section aria-labelledby="memories-heading">
+              <div className="flex justify-between items-center mb-4">
                 <h2 
-                  id="stories-heading" 
+                  id="memories-heading" 
                   className="text-2xl font-semibold text-neutral-800 high-contrast"
-                  data-testid="heading-stories"
+                  data-testid="heading-memories"
                 >
-                  Stories for You
+                  Memories
                 </h2>
-                <div className="flex flex-wrap gap-2">
-                  <Badge variant="secondary" className="bg-neutral-100 text-neutral-600">Recently added</Badge>
-                  <Badge variant="secondary" className="bg-primary/10 text-primary">Childhood</Badge>
-                  <Badge variant="secondary" className="bg-secondary/10 text-secondary">Family</Badge>
-                </div>
+                <button
+                  className="text-neutral-600 hover:text-neutral-800 font-medium text-sm focus-visible"
+                  onClick={() => handleComingSoon('View all memories')}
+                  data-testid="button-view-all-memories"
+                >
+                  View all
+                </button>
+              </div>
+              
+              {/* Tag filters */}
+              <div className="flex flex-wrap gap-2 mb-6">
+                <Badge variant="secondary" className="bg-neutral-800 text-white">Recently added</Badge>
+                <Badge variant="outline" className="border-neutral-300 text-neutral-600">Childhood</Badge>
+                <Badge variant="outline" className="border-neutral-300 text-neutral-600">Adolescence</Badge>
+                <Badge variant="outline" className="border-neutral-300 text-neutral-600">Adulthood</Badge>
+                <Badge variant="outline" className="border-neutral-300 text-neutral-600">90s</Badge>
+                <Badge variant="outline" className="border-neutral-300 text-neutral-600">Family trips</Badge>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="border-dashed border-neutral-300 text-neutral-600 hover:border-neutral-400 h-6 px-2 text-xs"
+                  onClick={() => handleComingSoon('Define new filter')}
+                  data-testid="button-define-filter"
+                >
+                  + Define new filter
+                </Button>
               </div>
               
               {clips.length === 0 ? (
@@ -316,50 +337,52 @@ export default function Dashboard() {
                     <div className="w-16 h-16 bg-neutral-100 rounded-lg flex items-center justify-center mx-auto mb-4">
                       <Play className="w-8 h-8 text-neutral-400" />
                     </div>
-                    <h3 className="text-xl font-semibold text-neutral-800 mb-2">No stories yet</h3>
+                    <h3 className="text-xl font-semibold text-neutral-800 mb-2">No memories yet</h3>
                     <p className="text-neutral-600 mb-6">Your interview clips will appear here once processed</p>
                   </CardContent>
                 </Card>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div className="flex gap-4 overflow-x-auto pb-4 -mx-4 px-4">
                   {clips.map((clip, index) => (
                     <Card 
                       key={clip.id}
-                      className="bg-white rounded-xl border border-neutral-200 overflow-hidden hover:border-accent hover:shadow-md transition-all duration-200 cursor-pointer focus-visible tap-target"
-                      onClick={() => handleComingSoon('Story viewer')}
+                      className="bg-white rounded-xl border border-neutral-200 overflow-hidden hover:border-primary hover:shadow-md transition-all duration-200 cursor-pointer focus-visible tap-target flex-shrink-0 w-64"
+                      onClick={() => handleComingSoon('Memory viewer')}
                       tabIndex={0}
                       role="button"
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') {
                           e.preventDefault();
-                          handleComingSoon('Story viewer');
+                          handleComingSoon('Memory viewer');
                         }
                       }}
-                      data-testid={`card-story-${index}`}
+                      data-testid={`card-memory-${index}`}
                     >
-                      <img 
-                        src={clip.thumbnail}
-                        alt="Story thumbnail" 
-                        className="w-full h-32 object-cover"
-                        data-testid={`img-story-thumbnail-${index}`}
-                      />
+                      <div className="relative">
+                        <img 
+                          src={clip.thumbnail}
+                          alt="Memory thumbnail" 
+                          className="w-full h-40 object-cover"
+                          data-testid={`img-memory-thumbnail-${index}`}
+                        />
+                        <div className="absolute bottom-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded">
+                          {clip.duration}
+                        </div>
+                      </div>
                       <CardContent className="p-4">
                         <h3 
-                          className="text-lg font-semibold text-neutral-800 mb-2 high-contrast"
-                          data-testid={`text-story-title-${index}`}
+                          className="text-lg font-semibold text-neutral-800 mb-2 high-contrast line-clamp-2"
+                          data-testid={`text-memory-title-${index}`}
                         >
                           {clip.title}
                         </h3>
-                        <div className="flex justify-between items-center text-sm text-neutral-600">
-                          <span data-testid={`text-story-duration-${index}`}>{clip.duration}</span>
-                          <Badge 
-                            variant="secondary" 
-                            className={getCategoryColor(clip.category)}
-                            data-testid={`badge-story-category-${index}`}
-                          >
-                            {clip.category}
-                          </Badge>
-                        </div>
+                        <Badge 
+                          variant="secondary" 
+                          className={`${getCategoryColor(clip.category)} text-xs`}
+                          data-testid={`badge-memory-category-${index}`}
+                        >
+                          {clip.category}
+                        </Badge>
                       </CardContent>
                     </Card>
                   ))}
