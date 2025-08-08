@@ -81,7 +81,7 @@ export default function Dashboard() {
     {
       id: 2,
       title: 'Complete all introductory interviews',
-      completed: true,
+      completed: false,
       rightPanel: {
         title: 'Introductory Interviews',
         description: 'Complete your profile with basic information interviews.',
@@ -105,13 +105,8 @@ export default function Dashboard() {
         description: 'Share a special moment or story with your family.',
         image: '📝',
         buttonText: 'Start Sharing',
-        duration: '15 min',
-        prepItems: [
-          'Think of a meaningful moment',
-          'Consider who was involved',
-          'Remember the details and emotions',
-          'Choose photos if available'
-        ]
+        duration: null,
+        prepItems: []
       }
     },
     {
@@ -123,13 +118,8 @@ export default function Dashboard() {
         description: 'Upload photos, videos, or documents to preserve memories.',
         image: '📁',
         buttonText: 'Upload Files',
-        duration: '10 min',
-        prepItems: [
-          'Gather photos or videos',
-          'Scan important documents',
-          'Organize by date or event',
-          'Add descriptions'
-        ]
+        duration: null,
+        prepItems: []
       }
     },
     {
@@ -141,13 +131,8 @@ export default function Dashboard() {
         description: 'Schedule follow-up interviews for deeper storytelling.',
         image: '📅',
         buttonText: 'Book Now',
-        duration: '1 hr',
-        prepItems: [
-          'Review previous interviews',
-          'Think of untold stories',
-          'Prepare questions',
-          'Schedule convenient time'
-        ]
+        duration: null,
+        prepItems: []
       }
     }
   ];
@@ -221,12 +206,8 @@ export default function Dashboard() {
           </p>
         </section>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Left Column - Main Content */}
-          <div className="lg:col-span-2 space-y-8">
-            
-            {/* What to Do Next */}
-            <section aria-labelledby="todo-heading" className="mb-8">
+        {/* What to Do Next - Full Width */}
+        <section aria-labelledby="todo-heading" className="mb-12">
               <Card className="bg-white rounded-2xl border border-neutral-200 overflow-hidden">
                 <CardContent className="p-0">
                   <div className="grid grid-cols-1 md:grid-cols-2 min-h-[400px]">
@@ -277,11 +258,13 @@ export default function Dashboard() {
                                 📅 {currentAction.rightPanel.buttonText}
                               </Button>
 
-                              {/* Duration */}
-                              <div className="flex items-center text-neutral-600 mt-3">
-                                <Clock className="w-4 h-4 mr-2" />
-                                <span className="text-sm">Duration: {currentAction.rightPanel.duration}</span>
-                              </div>
+                              {/* Duration - only show if duration exists */}
+                              {currentAction.rightPanel.duration && (
+                                <div className="flex items-center text-neutral-600 mt-3">
+                                  <Clock className="w-4 h-4 mr-2" />
+                                  <span className="text-sm">Duration: {currentAction.rightPanel.duration}</span>
+                                </div>
+                              )}
                             </div>
 
                             {/* Right Column - Content */}
@@ -295,18 +278,20 @@ export default function Dashboard() {
                               </h3>
                               <p className="text-neutral-600 mb-6">{currentAction.rightPanel.description}</p>
 
-                              {/* How to prep section */}
-                              <div>
-                                <h4 className="font-bold text-neutral-800 mb-3">How to prep (optional)</h4>
-                                <ul className="space-y-2">
-                                  {currentAction.rightPanel.prepItems.map((item, index) => (
-                                    <li key={index} className="flex items-start">
-                                      <span className="text-neutral-600 mr-2">•</span>
-                                      <span className="text-neutral-700">{item}</span>
-                                    </li>
-                                  ))}
-                                </ul>
-                              </div>
+                              {/* How to prep section - only show if prepItems exist */}
+                              {currentAction.rightPanel.prepItems.length > 0 && (
+                                <div>
+                                  <h4 className="font-bold text-neutral-800 mb-3">How to prep (optional)</h4>
+                                  <ul className="space-y-2">
+                                    {currentAction.rightPanel.prepItems.map((item, index) => (
+                                      <li key={index} className="flex items-start">
+                                        <span className="text-neutral-600 mr-2">•</span>
+                                        <span className="text-neutral-700">{item}</span>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              )}
                             </div>
                           </div>
                         );
@@ -315,8 +300,11 @@ export default function Dashboard() {
                   </div>
                 </CardContent>
               </Card>
-            </section>
+        </section>
 
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {/* Left Column - Main Content */}
+          <div className="lg:col-span-2 space-y-8">
             {/* Your Interviews */}
             <section aria-labelledby="interviews-heading">
               <div className="flex justify-between items-center mb-6">
